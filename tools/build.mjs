@@ -50,6 +50,7 @@ export async function buildSite({ contentDir = path.join(root, 'content'), dist 
   for (const post of localPosts) await writeFile(path.join(dist,`${post.slug}.html`), templates.shell(site, `${post.slug}.html`, post.title, templates.article(post), {...post,post}));
   await writeFile(path.join(dist, 'sitemap.xml'), sitemap(site, [...pages.map(([filename]) => filename), ...localPosts.map(post => `${post.slug}.html`)]));
   await writeFile(path.join(dist, 'robots.txt'), robots(site));
+  await writeFile(path.join(dist, '404.html'), templates.shell(site, '404.html', 'Page not found', `${templates.pageHeading(site, '', 'Page not found', '404')}<div class="document-body"><p>This address doesn’t lead to a page here. The link may be old, or there may be a typo.</p><p><a href="./">Return to the homepage</a>, or use the navigation above to find your way.</p></div>`, {noindex: true, description: 'This page could not be found. Return to Rafael Coca’s homepage or browse research, writings, and teaching.'}));
   await writeFile(path.join(dist, '.nojekyll'), '');
   await writeFile(path.join(dist, 'assets/defaults.json'), JSON.stringify(site));
   return { count: pages.length + posts.filter(post => !post.externalUrl).length, dist };

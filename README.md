@@ -8,6 +8,7 @@ A preprint-inspired academic website for Rafael Arturo Coca Salazar, published a
 
 - The chosen **First page** design: Crimson Text on neutral Paper, a centered abstract, two columns, an interactive burgundy contour figure, and a portrait beside the correspondence email.
 - A sticky header with a direct CV download on the left and page links on the right. Interior pages add Home and highlight the current page. There are no public design controls or location line in correspondence.
+- A custom, search-excluded 404 page with working navigation even for nested missing URLs; SVG, ICO, PNG and Apple touch icons; and a contact invitation below the abstract.
 - Five main pages: Home, Research, Writings, Teaching & talks, and Things I make.
 - Research and teaching updated from the supplied November 2026 CV. Current work includes microbial consumer–resource models, conditional auxotrophy, three-spin glasses, and nuclear-response emulators. The muon-collider project is dated September 2025–September 2026.
 - The October 2026 workshop **poster** is listed by title with its collaborators. The project and presentation descriptions distinguish completed results from planned work.
@@ -104,3 +105,10 @@ The independent [design-study](design-study/README.md) folder preserves the earl
 Run `./design-study/preview.ps1` for the historical comparison at <http://127.0.0.1:4187/final-comparison.html>. This directory is not copied into the deployed site.
 
 Crimson Text is packaged locally with its [font license](https://github.com/google/fonts/tree/main/ofl/crimsontext). KaTeX assets and their license are also bundled.
+
+## Website checklist
+
+- Complete: unique page titles/descriptions, portrait Open Graph image, favicon set, robots.txt, sitemap.xml, image alt text, custom 404, and a visible contact invitation.
+- Loading screens are unnecessary: content is static HTML; the portrait reserves its dimensions and loads lazily, and the email-copy button already reports success/fallback.
+- Analytics are not installed. Search Console reports Google Search discovery, not all visitor traffic. A visitor analytics provider is an optional future decision.
+- No privacy-policy page was added, per the owner's preference for this personal academic site.

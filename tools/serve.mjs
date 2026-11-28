@@ -13,7 +13,13 @@ const server = http.createServer(async (req,res) => {
     const data = await readFile(filename);
     res.writeHead(200,{'Content-Type':types[path.extname(filename)] || 'application/octet-stream','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'});
     res.end(data);
-  } catch { res.writeHead(404); res.end('Not found'); }
+  } catch {
+    res.writeHead(404, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
+    try {
+      const html = await readFile(path.join(root, '404.html'), 'utf8');
+      res.end(html.replace(/<base href="[^"]+">/, '<base href="/">'));
+    } catch { res.end('Not found'); }
+  }
 });
 server.on('error',error=>{ console.error(error.message); process.exitCode=1; });
 server.listen(port,'127.0.0.1',()=>console.log(`Personal site: http://127.0.0.1:${port}`));

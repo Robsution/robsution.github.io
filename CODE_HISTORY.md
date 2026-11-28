@@ -117,3 +117,8 @@ Compatibility: Node 22 or newer for building. The Windows preview launcher can u
 - The author wants the site discoverable for Rafael Coca, also the byline on the published Chocolate essay. Put that name in the homepage search title and natural introductory prose, with the full name retained in the description, author entity, and formal page identity.
 - Added editable, validated alternateNames metadata so Rafael Coca and Rafael Coca Salazar resolve to the same Person as the existing full name and initials. Kept all page URLs and design styling unchanged; did not create duplicate name-targeted pages or keyword lists.
 - Extended the author metadata checks to cover optional aliases, duplicates, and invalid input. Updated the domain notes after a successful www HTTPS and permanent-redirect recheck. Indexing and ranking remain external outcomes; the owner manages Search Console in their own browser.
+
+
+## 2026-11-28 — Personal-site checklist
+
+Audited existing SEO and accessibility basics. Added a custom noindex 404 outside the sitemap, with an absolute site base so assets and recovery links work at arbitrary missing paths. The preview server serves that page with a 404 status and a local base. Reserved the 404 post slug to prevent collisions. Added ICO/32px PNG/180px Apple icons matching the existing lowercase-r favicon and a restrained contact invitation after the abstract. Retained the existing portrait social preview. Added checks for recovery paths, sitemap exclusion, image alt attributes, and icon availability. No analytics or privacy page added: the owner asked to distinguish useful academic-site features from business checklists; analytics remains optional. No artificial loading states for static content.

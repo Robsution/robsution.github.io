@@ -68,7 +68,7 @@ export function parsePage(source, filename = 'page') {
 
 export function parsePost(source, slug) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error('Use a lowercase, hyphenated post filename.');
-  if (['index', 'research', 'writing', 'teaching', 'making'].includes(slug)) throw new Error(`The filename ${slug}.md is reserved for a main page. Choose another post filename.`);
+  if (['index', 'research', 'writing', 'teaching', 'making', '404'].includes(slug)) throw new Error(`The filename ${slug}.md is reserved for a main page. Choose another post filename.`);
   const { meta, body } = readMetadata(source, slug, true);
   const validDate = value => /^\d{4}-\d{2}-\d{2}$/.test(value ?? '') && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0,10) === value;
   if (!meta.title || !validDate(meta.date)) throw new Error(`A title and valid ISO date are required in ${slug}`);

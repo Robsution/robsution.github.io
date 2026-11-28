@@ -14,7 +14,7 @@ const graphFrom = html => JSON.parse(html.match(/<script type="application\/ld\+
 
 test('Every published page has a distinct title and description and a matching canonical/share URL', async () => {
   const titles = new Set(), descriptions = new Set();
-  const pages = (await readdir(dist)).filter(file => file.endsWith('.html'));
+  const pages = (await readdir(dist)).filter(file => file.endsWith('.html') && file !== '404.html');
   for (const page of pages) {
     const html = await readFile(path.join(dist, page), 'utf8');
     const url = canonicalUrl(site, page);
@@ -75,7 +75,7 @@ test('Canonical URLs support root and project-subpath hosting and reject unsuita
 
 test('Discovery files list exactly the built public pages without invented modification dates', async () => {
   const xml = await readFile(path.join(dist, 'sitemap.xml'), 'utf8');
-  const pages = (await readdir(dist)).filter(file => file.endsWith('.html'));
+  const pages = (await readdir(dist)).filter(file => file.endsWith('.html') && file !== '404.html');
   const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1]);
   assert.deepEqual(urls.sort(), pages.map(page => canonicalUrl(site, page)).sort());
   assert.equal(urls.length, new Set(urls).size);
@@ -117,4 +117,30 @@ test('Math styles load only when rendered equations need them and the reading fo
   assert.match(plain, /rel="preload"[^>]+as="font"[^>]+crossorigin/);
   const math = shell(site, 'example.html', 'Example', renderMarkdown('$E=mc^2$'));
   assert.match(math, /rel="stylesheet" href="assets\/katex\/katex.min.css"/);
+});
+
+
+test('Missing-page recovery works from nested URLs and stays out of search discovery', async () => {
+  const html = await readFile(path.join(dist, '404.html'), 'utf8');
+  assert.match(html, /name="robots" content="noindex, follow"/);
+  const base = html.match(/<base href="([^"]+)">/)[1];
+  assert.equal(base, site.url);
+  for (const address of ['https://rafacs.com/missing', 'https://rafacs.com/deep/missing/']) {
+    const resolvedBase = new URL(base, address);
+    assert.equal(new URL('./', resolvedBase).href, site.url);
+    assert.equal(new URL('assets/style.css', resolvedBase).href, site.url + 'assets/style.css');
+  }
+  assert.doesNotMatch(await readFile(path.join(dist, 'sitemap.xml'), 'utf8'), /404.html/);
+  assert.throws(() => parsePost('---\ntitle: Reserved\ndate: 2026-11-28\n---\nText', '404'), /reserved/);
+});
+
+test('Every image has alt text and every page links the bundled favicon set', async () => {
+  for (const page of (await readdir(dist)).filter(file => file.endsWith('.html'))) {
+    const html = await readFile(path.join(dist, page), 'utf8');
+    for (const [img] of html.matchAll(/<img\b[^>]*>/g)) assert.match(img, /\balt="[^"]*"/, page);
+    for (const file of ['favicon.ico', 'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png']) {
+      assert.ok(html.includes(`href="assets/${file}"`));
+      await access(path.join(dist, 'assets', file));
+    }
+  }
 });

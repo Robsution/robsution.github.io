@@ -38,7 +38,7 @@ test('All built page links and resources resolve, including under a project subp
   for(const page of pages){
     const html=await readFile(path.join(dist,page),'utf8');
     assert.equal((html.match(/<h1[ >]/g)||[]).length,1,`${page} needs one main heading`);
-    if(page!=='index.html')assert.match(html,/aria-current="page"/);
+    if(page!=='index.html' && page!=='404.html')assert.match(html,/aria-current="page"/);
     assert.ok(html.includes(`<a class="cv-link" href="assets/${escapeHtml(site.cvFile)}" download`));
     assert.doesNotMatch(html,/Physics · WashU|data-writing-label|writingLabel/);
     for(const match of html.matchAll(/(?:src|href)="([^"]+)"/g)){

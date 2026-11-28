@@ -13,7 +13,7 @@ export function siteUrl(site) {
 export const canonicalUrl = (site, page) => new URL(page === 'index.html' ? '' : page, siteUrl(site)).href;
 const jsonForHtml = value => JSON.stringify(value).replace(/</g, '\\u003c');
 
-export function searchHead(site, page, title, { post = false, seoTitle, seoDescription, description } = {}) {
+export function searchHead(site, page, title, { post = false, seoTitle, seoDescription, description, noindex = false } = {}) {
   const base = siteUrl(site);
   const url = canonicalUrl(site, page);
   const isHome = page === 'index.html';
@@ -47,7 +47,7 @@ export function searchHead(site, page, title, { post = false, seoTitle, seoDescr
     '@type': 'WebSite', '@id': websiteId, url: base, name: site.name,
     alternateName: displayName, inLanguage: 'en', publisher: { '@id': personId }
   }, {
-    '@type': isHome ? 'ProfilePage' : post ? 'WebPage' : 'CollectionPage',
+    '@type': isHome ? 'ProfilePage' : post || noindex ? 'WebPage' : 'CollectionPage',
     '@id': pageId, url, name: pageTitle, description: summary, inLanguage: 'en',
     isPartOf: { '@id': websiteId },
     ...(isHome ? { mainEntity: { '@id': personId } } : { about: { '@id': personId } })
@@ -65,7 +65,7 @@ export function searchHead(site, page, title, { post = false, seoTitle, seoDescr
   return [
     `<title>${esc(pageTitle)}</title>`, meta('description', summary), meta('author', site.name),
     `<link rel="canonical" href="${esc(url)}">`,
-    meta('robots', 'index, follow, max-image-preview:large'),
+    meta('robots', noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'),
     meta('og:type', post ? 'article' : 'website', true), meta('og:locale', 'en_US', true),
     meta('og:site_name', site.name, true), meta('og:title', pageTitle, true),
     meta('og:description', summary, true), meta('og:url', url, true),
