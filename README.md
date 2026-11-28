@@ -7,7 +7,7 @@ A preprint-inspired academic website for Rafael Arturo Coca Salazar, published a
 ## Current site
 
 - The chosen **First page** design: Crimson Text on neutral Paper, a centered abstract, two columns, an interactive burgundy contour figure, and a portrait beside the correspondence email.
-- A sticky header with a direct CV download on the left and page links on the right. Interior pages add Home and highlight the current page. There are no public design controls or location line in correspondence.
+- A sticky header with a direct CV download on the left and page links on the right. Home appears in navigation on every page, and the current page is highlighted. There are no public design controls or location line in correspondence.
 - A custom, search-excluded 404 page with working navigation even for nested missing URLs; SVG, ICO, PNG and Apple touch icons; and a contact invitation below the abstract.
 - Five main pages: Home, Research, Writings, Teaching & talks, and Things I make.
 - Research and teaching updated from the supplied November 2026 CV. Current work includes microbial consumer–resource models, conditional auxotrophy, three-spin glasses, and nuclear-response emulators. The muon-collider project is dated September 2025–September 2026.

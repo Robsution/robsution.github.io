@@ -15,7 +15,7 @@ function correspondence(site, photo = false) {
 export function shell(site, page, title, content, options = {}) {
   const { post = false } = options;
   const isHome = page === 'index.html';
-  const links = isHome ? navigation : [['index.html','Home'],...navigation];
+  const links = [['index.html','Home'],...navigation];
   const nav = links.map(([href,label]) => `<a href="${href === 'index.html' ? './' : href}"${href === page || (post && href === 'writing.html') ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   return `<!doctype html>
 <html lang="en" data-theme="paper" data-font="crimsontext" data-accent="blue" data-motif-color="burgundy">

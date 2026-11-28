@@ -122,3 +122,8 @@ Compatibility: Node 22 or newer for building. The Windows preview launcher can u
 ## 2026-11-28 — Personal-site checklist
 
 Audited existing SEO and accessibility basics. Added a custom noindex 404 outside the sitemap, with an absolute site base so assets and recovery links work at arbitrary missing paths. The preview server serves that page with a 404 status and a local base. Reserved the 404 post slug to prevent collisions. Added ICO/32px PNG/180px Apple icons matching the existing lowercase-r favicon and a restrained contact invitation after the abstract. Retained the existing portrait social preview. Added checks for recovery paths, sitemap exclusion, image alt attributes, and icon availability. No analytics or privacy page added: the owner asked to distinguish useful academic-site features from business checklists; analytics remains optional. No artificial loading states for static content.
+
+
+## 2026-11-28 — Consistent Home navigation
+
+Home now appears in the shared navigation on the homepage as well as interior pages, keeping the navigation consistent. The existing current-page marker identifies Home on the landing page.
