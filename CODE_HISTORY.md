@@ -142,3 +142,8 @@ Replaced the text-based three-state control with a compact outlined sun/moon but
 ## 2026-12-05 — Homepage rhythm and lighter controls
 
 Let the homepage columns flow independently so Things I make follows the figure without waiting for Research to finish. Writings now spans the whole content width with a separating rule. Mobile retains the single-column flow. Removed the theme icon circle and reduced its stroke weight while preserving its hit area. Enlarged and lowered the name asterisk and placed it inside the surname span.
+
+
+## 2026-12-05 — Homepage teaching and writing pair
+
+Removed the homepage Things I make summary while retaining navigation and making.html. Renamed the homepage teaching section to Teaching & presentations. Restored direct equal-width grid children: Research, figure, Teaching, Writings, numbered 1–3. Writings no longer spans the grid or carries a separating rule; its essay title is 20px on Home only. Mobile follows that same order before Correspondence. Other pages and shared navigation remain unchanged.

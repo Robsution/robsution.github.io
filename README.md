@@ -6,7 +6,7 @@ A preprint-inspired academic website for Rafael Arturo Coca Salazar, published a
 
 ## Current site
 
-- The chosen **First page** design: Crimson Text with 20px body copy and a five-size type scale on neutral Paper, a centered abstract, two independently flowing columns, a full-width Writings section, an interactive burgundy contour figure, and a portrait beside the correspondence email.
+- The chosen **First page** design: Crimson Text with 20px body copy and a five-size type scale on neutral Paper, a centered abstract, a two-column grid pairing Research with the figure and Teaching & presentations with Writings, an interactive burgundy contour figure, and a portrait beside the correspondence email.
 - A non-sticky header with a direct CV download on the left and page links on the right. Home appears in navigation on every page, and the current page is highlighted. There are no public design controls or location line in correspondence.
 - A custom, search-excluded 404 page with working navigation even for nested missing URLs; SVG, ICO, PNG and Apple touch icons; and a contact invitation below the abstract.
 - Five main pages: Home, Research, Writings, Teaching & talks, and Things I make.
