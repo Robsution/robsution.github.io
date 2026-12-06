@@ -6,8 +6,8 @@ A preprint-inspired academic website for Rafael Arturo Coca Salazar, published a
 
 ## Current site
 
-- The chosen **First page** design: Crimson Text on neutral Paper, a centered abstract, two columns, an interactive burgundy contour figure, and a portrait beside the correspondence email.
-- A sticky header with a direct CV download on the left and page links on the right. Home appears in navigation on every page, and the current page is highlighted. There are no public design controls or location line in correspondence.
+- The chosen **First page** design: Crimson Text with 20px body copy and a five-size type scale on neutral Paper, a centered abstract, two columns, an interactive burgundy contour figure, and a portrait beside the correspondence email.
+- A non-sticky header with a direct CV download on the left and page links on the right. Home appears in navigation on every page, and the current page is highlighted. There are no public design controls or location line in correspondence.
 - A custom, search-excluded 404 page with working navigation even for nested missing URLs; SVG, ICO, PNG and Apple touch icons; and a contact invitation below the abstract.
 - Five main pages: Home, Research, Writings, Teaching & talks, and Things I make.
 - Research and teaching updated from the supplied November 2026 CV. Current work includes microbial consumer–resource models, conditional auxotrophy, three-spin glasses, and nuclear-response emulators. The muon-collider project is dated September 2025–September 2026.
@@ -18,7 +18,7 @@ A preprint-inspired academic website for Rafael Arturo Coca Salazar, published a
 - The equation specimen remains editable with `draft: true` and is omitted from publication. Markdown, LaTeX, and accessible MathML continue to work for real posts and page content.
 - Each page has its own search description, a canonical URL on rafacs.com, Open Graph and social preview metadata, and structured author/site data. The build generates `robots.txt` and `sitemap.xml` from public pages. Local articles receive BlogPosting metadata; external publications and drafts do not acquire duplicate article URLs.
 
-The toy landscape is a sum of Gaussian bumps with noisy gradient ascent, adapted from the user's supplied mock-up. It is an interactive illustration, not a research result. Display assets are hosted locally; the site has no accounts, analytics, or backend. Navigation and asset paths work under either a GitHub Pages root domain or a repository subpath.
+The toy landscape is a sum of Gaussian bumps with noisy gradient ascent, adapted from the user's supplied mock-up. It is an interactive illustration, not a research result. Light/dark mode follows the system by default; the header theme control cycles through system, light, and dark, saving only that preference locally. Both palettes preserve readable text contrast. Display assets are hosted locally; the site has no accounts, analytics, or backend. Navigation and asset paths work under either a GitHub Pages root domain or a repository subpath.
 
 ## Editing
 

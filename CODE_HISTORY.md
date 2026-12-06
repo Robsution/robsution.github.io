@@ -127,3 +127,8 @@ Audited existing SEO and accessibility basics. Added a custom noindex 404 outsid
 ## 2026-11-28 — Consistent Home navigation
 
 Home now appears in the shared navigation on the homepage as well as interior pages, keeping the navigation consistent. The existing current-page marker identifies Home on the landing page.
+
+
+## 2026-12-05 — Reading typography and dark mode
+
+Kept Crimson Text and consolidated screen type into 16/20/24/30/36px roles using rem units, with 20px body text. Plot annotations retain their SVG-coordinate size. CV and Copy controls use serif italics; research labels use burgundy. Removed sticky navigation and unified page-title weight at 600. Added system/light/dark mode with resilient local preference storage, system fallback without JavaScript, and light printing. Verified Home and Research visually, 390px Research without overflow, theme persistence between pages, and both palettes for text contrast. All 27 tests pass.

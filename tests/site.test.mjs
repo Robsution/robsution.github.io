@@ -79,14 +79,14 @@ test('Public pages keep the chosen design without preview controls or preference
   }
 });
 
-test('The chosen paper has readable body, secondary, and link colors',async()=>{
+test('Light and dark palettes have readable body, secondary, and link colors',async()=>{
   const css=await readFile(path.join(root,'src/assets/style.css'),'utf8');
   const luminance=hex=>{
     const channels=[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
     return channels.reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
   };
-  const palettes=[...css.matchAll(/:root(?:\[data-theme=([^\]]+)\])?\{([^}]+)\}/g)];
-  assert.equal(palettes.length,1);
+  const palettes=[css.match(/:root()\{([^}]+)\}/), css.match(/:root\[data-mode=(dark)\]\{([^}]+)\}/)];
+  assert.ok(palettes.every(Boolean));
   for(const [,name='paper',block] of palettes){
     const colors=Object.fromEntries([...block.matchAll(/--([a-z]+):(#\w{6})/g)].map(m=>[m[1],m[2]]));
     for(const text of ['ink','muted','link','burgundy'])for(const surface of ['paper']){
