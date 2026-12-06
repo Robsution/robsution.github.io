@@ -137,3 +137,8 @@ Kept Crimson Text and consolidated screen type into 16/20/24/30/36px roles using
 ## 2026-12-05 — Simpler theme button
 
 Replaced the text-based three-state control with a compact outlined sun/moon button. It follows the system until a manual choice, then toggles light/dark and remembers the choice. Accessible labels and tooltips describe the next action, including when the system theme changes.
+
+
+## 2026-12-05 — Homepage rhythm and lighter controls
+
+Let the homepage columns flow independently so Things I make follows the figure without waiting for Research to finish. Writings now spans the whole content width with a separating rule. Mobile retains the single-column flow. Removed the theme icon circle and reduced its stroke weight while preserving its hit area. Enlarged and lowered the name asterisk and placed it inside the surname span.

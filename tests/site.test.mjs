@@ -141,7 +141,7 @@ test('Editing content, identity, CV date, and adding or deleting writing needs n
     await writeFile(postFile,'---\ntitle: A new post\ndate: 2030-06-01\nsection: posts\n---\nA new piece.');
     await buildSite({contentDir,dist:output});
     const html=await readFile(path.join(output,'index.html'),'utf8');
-    for(const text of ['<strong>new bio</strong>','https://example.org/','<math xmlns=','A second paragraph.','Example <span class="surname">Full Name</span>','An updated role','A different university','Download CV (June 2030 PDF)','a-new-post.html'])assert.ok(html.includes(text),text);
+    for(const text of ['<strong>new bio</strong>','https://example.org/','<math xmlns=','A second paragraph.','Example <span class="surname">Full Name<sup>','An updated role','A different university','Download CV (June 2030 PDF)','a-new-post.html'])assert.ok(html.includes(text),text);
     assert.doesNotMatch(html,/A new city|No posts yet/);
     assert.ok((await readFile(path.join(output,'research.html'),'utf8')).includes('E. Name'));
     const listing=await readFile(path.join(output,'writing.html'),'utf8');
