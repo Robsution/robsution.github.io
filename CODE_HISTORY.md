@@ -157,3 +157,8 @@ Saved an unpublished portrait layout in design-study, with a reproducible genera
 ## 2026-12-06 — Publish the portrait landing layout
 
 Promoted the approved mockup into the homepage template and shared stylesheet. Added the owner-supplied Qorikancha / Jardín Sagrado / Cuzco context to editable portrait caption and alt text, retained the Figure 0 aside, and removed the duplicate footer photo. The original photo is unchanged. Preserved the initial preview snapshot and retired its one-off generator to avoid duplicating the now-live layout.
+
+
+## 2026-12-06 — Prevent stale styles after deployment
+
+The owner reported an oversized portrait after publishing while a fresh browser rendered it at 240px. Unversioned stylesheet URLs allowed prior cached CSS without portrait constraints to be used with the new markup. Added content-hash query versions to the stylesheet and active scripts, plus a test checking the emitted hashes against source bytes. This prevents mixed asset versions on refreshed pages without changing the approved design.

@@ -114,3 +114,5 @@ Crimson Text is packaged locally with its [font license](https://github.com/goog
 - No privacy-policy page was added, per the owner's preference for this personal academic site.
 
 The homepage pairs its abstract with a 240px-wide 4:5 portrait of Rafael at Qorikancha’s Jardín Sagrado in Cuzco. Edit `portraitCaption` and `portraitAlt` in `content/site.json`. The crop and slight desaturation use CSS; the source image is unchanged. Correspondence has no duplicate photo. The original local mockup is preserved at `design-study/portrait-preview.html` (requires built dist assets) and is not deployed.
+
+Stylesheet and script URLs carry content hashes so new HTML requests matching assets after a deployment, rather than reusing a previous layout’s cached CSS.

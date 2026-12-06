@@ -1,6 +1,10 @@
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { escapeHtml as esc } from './content.mjs';
 import { siteUrl, searchHead } from './seo.mjs';
+
+const assetVersions = Object.fromEntries(['style.css', 'theme.js', 'interactions.js', 'landscape.js'].map(name => [name, createHash('sha256').update(readFileSync(new URL('../src/assets/' + name, import.meta.url))).digest('hex').slice(0,12)]));
+const asset = name => `assets/${name}?v=${assetVersions[name]}`;
 
 const landscape = readFileSync(new URL('../src/assets/landscape.svg', import.meta.url), 'utf8');
 const navigation = [['research.html','Research'],['writing.html','Writings'],['teaching.html','Teaching & talks'],['making.html','Things I make']];
@@ -22,7 +26,7 @@ export function shell(site, page, title, content, options = {}) {
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 ${page === '404.html' ? `<base href="${esc(siteUrl(site))}">` : ''}
 ${searchHead(site,page,title,options)}
-<meta name="color-scheme" content="light dark"><script src="assets/theme.js"></script><link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180"><link rel="preload" href="assets/fonts/crimson-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>${content.includes('class="katex"') ? '<link rel="stylesheet" href="assets/katex/katex.min.css">' : ''}<link rel="stylesheet" href="assets/style.css"><script defer src="assets/interactions.js"></script>${isHome ? '<script defer src="assets/landscape.js"></script>' : ''}</head>
+<meta name="color-scheme" content="light dark"><script src="${asset('theme.js')}"></script><link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png" sizes="180x180"><link rel="preload" href="assets/fonts/crimson-text-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>${content.includes('class="katex"') ? '<link rel="stylesheet" href="assets/katex/katex.min.css">' : ''}<link rel="stylesheet" href="${asset('style.css')}"><script defer src="${asset('interactions.js')}"></script>${isHome ? `<script defer src="${asset('landscape.js')}"></script>` : ''}</head>
 <body class="${isHome ? 'first' : 'interior'}"><a class="skip" href="#main">Skip to content</a><div class="sheet"><header class="running-head"><div class="header-tools"><a class="cv-link" href="assets/${esc(site.cvFile)}" download aria-label="Download CV (${esc(site.cvDate)} PDF)" title="Download CV · ${esc(site.cvDate)}">CV <small>PDF</small></a><button class="theme-toggle" type="button" hidden aria-label="Toggle dark mode"><svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg><svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button></div><nav aria-label="Main navigation">${nav}</nav></header><main id="main">${content}</main>${correspondence(site,isHome)}</div></body></html>`;
 }
 

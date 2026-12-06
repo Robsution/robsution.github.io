@@ -144,3 +144,14 @@ test('Every image has alt text and every page links the bundled favicon set', as
     }
   }
 });
+
+
+test('Page assets use content versions so cached CSS cannot outlive a layout update', async () => {
+  const {createHash} = await import('node:crypto');
+  const html = await readFile(path.join(dist, 'index.html'), 'utf8');
+  for (const name of ['style.css', 'theme.js', 'interactions.js', 'landscape.js']) {
+    const bytes = await readFile(path.join(root, 'src/assets', name));
+    const version = createHash('sha256').update(bytes).digest('hex').slice(0,12);
+    assert.ok(html.includes(`assets/${name}?v=${version}`), name);
+  }
+});
