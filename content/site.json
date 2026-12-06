@@ -4,8 +4,13 @@
   "googleSiteVerification": "NHQ6ooyjG6D5Kpfriry68q2yOewVEcEsRMH9sBU4IsI",
   "seoTitle": "Rafael Coca | Physics & Biophysics at WashU",
   "description": "Rafael Coca (Rafael Arturo Coca Salazar) is a physics PhD student and Hughes Fellow at WashU working in theoretical biophysics and statistical physics.",
-  "alternateNames": ["Rafael Coca", "Rafael Coca Salazar"],
-  "sameAs": ["https://physics.washu.edu/people/rafael-coca-salazar"],
+  "alternateNames": [
+    "Rafael Coca",
+    "Rafael Coca Salazar"
+  ],
+  "sameAs": [
+    "https://physics.washu.edu/people/rafael-coca-salazar"
+  ],
   "shortName": "R. A. Coca Salazar",
   "givenNames": "Rafael A.",
   "familyName": "Coca Salazar",
@@ -19,8 +24,9 @@
   "defaultMotif": "contours",
   "defaultMotifColor": "burgundy",
   "portrait": "portrait.jpg",
-  "portraitAlt": "Rafael Arturo Coca Salazar",
+  "portraitAlt": "Rafael Coca Salazar at Qorikancha’s Jardín Sagrado in Cuzco, Peru.",
   "previewTools": false,
   "cvFile": "cv-2026-11.pdf",
-  "cvDate": "November 2026"
+  "cvDate": "November 2026",
+  "portraitCaption": "The author in Qorikancha’s Jardín Sagrado, Cuzco — briefly not thinking about spin glasses."
 }

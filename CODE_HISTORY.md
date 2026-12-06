@@ -147,3 +147,13 @@ Let the homepage columns flow independently so Things I make follows the figure 
 ## 2026-12-05 — Homepage teaching and writing pair
 
 Removed the homepage Things I make summary while retaining navigation and making.html. Renamed the homepage teaching section to Teaching & presentations. Restored direct equal-width grid children: Research, figure, Teaching, Writings, numbered 1–3. Writings no longer spans the grid or carries a separating rule; its essay title is 20px on Home only. Mobile follows that same order before Correspondence. Other pages and shared navigation remain unchanged.
+
+
+## 2026-12-06 — Local portrait landing mockup
+
+Saved an unpublished portrait layout in design-study, with a reproducible generator using the built homepage. The centered identity stays intact; the abstract sits beside a 240px-wide 4:5 CSS crop of the existing photograph and a Figure 0 caption. Saturation is slightly reduced via CSS; the original photo is untouched. Removed the footer portrait only in this mockup. Verified the desktop composition, light/dark modes, image loading, and no overflow at 390px. Production templates and deployment remain unchanged.
+
+
+## 2026-12-06 — Publish the portrait landing layout
+
+Promoted the approved mockup into the homepage template and shared stylesheet. Added the owner-supplied Qorikancha / Jardín Sagrado / Cuzco context to editable portrait caption and alt text, retained the Figure 0 aside, and removed the duplicate footer photo. The original photo is unchanged. Preserved the initial preview snapshot and retired its one-off generator to avoid duplicating the now-live layout.
