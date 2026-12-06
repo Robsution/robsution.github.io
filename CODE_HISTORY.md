@@ -132,3 +132,8 @@ Home now appears in the shared navigation on the homepage as well as interior pa
 ## 2026-12-05 — Reading typography and dark mode
 
 Kept Crimson Text and consolidated screen type into 16/20/24/30/36px roles using rem units, with 20px body text. Plot annotations retain their SVG-coordinate size. CV and Copy controls use serif italics; research labels use burgundy. Removed sticky navigation and unified page-title weight at 600. Added system/light/dark mode with resilient local preference storage, system fallback without JavaScript, and light printing. Verified Home and Research visually, 390px Research without overflow, theme persistence between pages, and both palettes for text contrast. All 27 tests pass.
+
+
+## 2026-12-05 — Simpler theme button
+
+Replaced the text-based three-state control with a compact outlined sun/moon button. It follows the system until a manual choice, then toggles light/dark and remembers the choice. Accessible labels and tooltips describe the next action, including when the system theme changes.

@@ -18,7 +18,7 @@ A preprint-inspired academic website for Rafael Arturo Coca Salazar, published a
 - The equation specimen remains editable with `draft: true` and is omitted from publication. Markdown, LaTeX, and accessible MathML continue to work for real posts and page content.
 - Each page has its own search description, a canonical URL on rafacs.com, Open Graph and social preview metadata, and structured author/site data. The build generates `robots.txt` and `sitemap.xml` from public pages. Local articles receive BlogPosting metadata; external publications and drafts do not acquire duplicate article URLs.
 
-The toy landscape is a sum of Gaussian bumps with noisy gradient ascent, adapted from the user's supplied mock-up. It is an interactive illustration, not a research result. Light/dark mode follows the system by default; the header theme control cycles through system, light, and dark, saving only that preference locally. Both palettes preserve readable text contrast. Display assets are hosted locally; the site has no accounts, analytics, or backend. Navigation and asset paths work under either a GitHub Pages root domain or a repository subpath.
+The toy landscape is a sum of Gaussian bumps with noisy gradient ascent, adapted from the user's supplied mock-up. It is an interactive illustration, not a research result. Light/dark mode follows the system by default; a compact sun/moon button toggles light and dark, saving the choice locally. Both palettes preserve readable text contrast. Display assets are hosted locally; the site has no accounts, analytics, or backend. Navigation and asset paths work under either a GitHub Pages root domain or a repository subpath.
 
 ## Editing
 
