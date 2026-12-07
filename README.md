@@ -113,6 +113,6 @@ Crimson Text is packaged locally with its [font license](https://github.com/goog
 - Analytics are not installed. Search Console reports Google Search discovery, not all visitor traffic. A visitor analytics provider is an optional future decision.
 - No privacy-policy page was added, per the owner's preference for this personal academic site.
 
-The homepage pairs its abstract with a 200px-wide 4:5 portrait with a centered 320px-wide caption area, showing Rafael at Qorikancha’s Jardín Sagrado in Cuzco. Edit `portraitCaption` and `portraitAlt` in `content/site.json`. The crop and slight desaturation use CSS; the source image is unchanged. Correspondence has no duplicate photo. The original local mockup is preserved at `design-study/portrait-preview.html` (requires built dist assets) and is not deployed.
+The homepage pairs its abstract with a 200px-wide 4:5 portrait with a centered 280px-wide caption area, showing Rafael at Qorikancha’s Jardín Sagrado in Cuzco. Edit `portraitCaption` and `portraitAlt` in `content/site.json`. The crop and slight desaturation use CSS; the source image is unchanged. Correspondence has no duplicate photo. The original local mockup is preserved at `design-study/portrait-preview.html` (requires built dist assets) and is not deployed.
 
 Stylesheet and script URLs carry content hashes so new HTML requests matching assets after a deployment, rather than reusing a previous layout’s cached CSS.

@@ -172,3 +172,8 @@ Reduced the portrait from 240px to 200px wide (250px tall), preserving its crop 
 ## 2026-12-06 — Wider portrait caption
 
 Kept the photograph at 200px wide and widened its figure/caption area to 320px, constrained by the available column width. Centered the photograph within it so the caption wraps onto fewer lines without enlarging the image or overflowing mobile.
+
+
+## 2026-12-06 — Narrower caption refinement
+
+Reduced the portrait caption area from 320px to 280px at the owner’s request; the photo remains 200px wide.
