@@ -162,3 +162,8 @@ Promoted the approved mockup into the homepage template and shared stylesheet. A
 ## 2026-12-06 — Prevent stale styles after deployment
 
 The owner reported an oversized portrait after publishing while a fresh browser rendered it at 240px. Unversioned stylesheet URLs allowed prior cached CSS without portrait constraints to be used with the new markup. Added content-hash query versions to the stylesheet and active scripts, plus a test checking the emitted hashes against source bytes. This prevents mixed asset versions on refreshed pages without changing the approved design.
+
+
+## 2026-12-06 — Smaller landing portrait
+
+Reduced the portrait from 240px to 200px wide (250px tall), preserving its crop and caption. This shortens the centered landing row and raises the abstract. Mobile uses the same 200px width.
