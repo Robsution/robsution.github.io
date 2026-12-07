@@ -167,3 +167,8 @@ The owner reported an oversized portrait after publishing while a fresh browser 
 ## 2026-12-06 — Smaller landing portrait
 
 Reduced the portrait from 240px to 200px wide (250px tall), preserving its crop and caption. This shortens the centered landing row and raises the abstract. Mobile uses the same 200px width.
+
+
+## 2026-12-06 — Wider portrait caption
+
+Kept the photograph at 200px wide and widened its figure/caption area to 320px, constrained by the available column width. Centered the photograph within it so the caption wraps onto fewer lines without enlarging the image or overflowing mobile.
